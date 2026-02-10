@@ -5,9 +5,10 @@ A hackathon project for a web-based route review and suggestion system. Step 1 f
 ## 🎯 APIs Used
 
 ### 1. **Mapbox Directions API** ✅
+
 - **What it does:** Fetches 2-3 alternative routes between two coordinates
 - **Input:** Source coordinates + Destination coordinates
-- **Output:** 
+- **Output:**
   - Route polylines (path on map)
   - Duration & distance
   - Step-by-step instructions
@@ -15,6 +16,7 @@ A hackathon project for a web-based route review and suggestion system. Step 1 f
 - **Endpoint:** `https://api.mapbox.com/directions/v5/mapbox/driving/{lng1},{lat1};{lng2},{lat2}`
 
 ### 2. **Mapbox Geocoding API** ✅
+
 - **What it does:** Converts address text → [longitude, latitude] coordinates
 - **Input:** "Times Square, NY" or "42.356, -71.062"
 - **Output:** Coordinates + bbox + place name
@@ -22,6 +24,7 @@ A hackathon project for a web-based route review and suggestion system. Step 1 f
 - **Endpoint:** `https://api.mapbox.com/geocoding/v5/mapbox.places/{location}`
 
 ### 3. **Mapbox Navigation SDK** (Future)
+
 - **What it does:** Real-time turn-by-turn navigation with voice
 - **Use case:** Step 2+ when implementing route following
 - **Features:** Distance to next turn, current street name, lane guidance
@@ -29,14 +32,17 @@ A hackathon project for a web-based route review and suggestion system. Step 1 f
 ## Current Features (Step 1)
 
 ✅ **Map Display**
+
 - Interactive Mapbox map centered on NYC (default)
 - Navigation controls for zoom and pan
 
 ✅ **Route Search**
+
 - Input source and destination locations
 - Display 2-3 alternative routes visually on the map
 
 ✅ **Route Visualization**
+
 - Each route drawn with unique color polylines
 - Route information cards showing:
   - Duration (in minutes)
@@ -45,6 +51,7 @@ A hackathon project for a web-based route review and suggestion system. Step 1 f
   - Route description
 
 ✅ **Modular Code Structure**
+
 - Organized components: `RouteInput`, `RouteDisplay`, `MapContainer`
 - Utility services: `mapService.js`, `routeParser.js`
 - Clear separation of concerns for future extensibility
@@ -52,13 +59,15 @@ A hackathon project for a web-based route review and suggestion system. Step 1 f
 ## 🛠️ Setup Instructions
 
 ### Prerequisites
-- Node.js 16+ 
+
+- Node.js 16+
 - npm or yarn
 - **Mapbox Account** (free tier available)
 
 ### Installation & Getting Real Routes
 
 #### Step 1: Get Mapbox API Token
+
 1. Sign up at **[mapbox.com](https://mapbox.com)** (free account)
 2. Go to **Tokens** page: `https://account.mapbox.com/tokens/`
 3. Click **Create a token**
@@ -70,7 +79,9 @@ A hackathon project for a web-based route review and suggestion system. Step 1 f
 6. Create token and **copy it**
 
 #### Step 2: Add Token to Project
+
 1. Navigate to project folder:
+
    ```bash
    cd maps_project
    ```
@@ -82,12 +93,15 @@ A hackathon project for a web-based route review and suggestion system. Step 1 f
    Replace `pk_YOUR_ACTUAL_TOKEN_HERE` with your copied token
 
 #### Step 3: Install & Run
+
 1. **Install dependencies:**
+
    ```bash
    npm install
    ```
 
 2. **Start development server:**
+
    ```bash
    npm run dev
    ```
@@ -98,7 +112,9 @@ A hackathon project for a web-based route review and suggestion system. Step 1 f
    - See real routes appear on the map! 🎉
 
 ### Without Real Mapbox Token (Demo Mode)
+
 If you want to test without API key:
+
 1. App will use **3 dummy routes** with NYC coordinates
 2. Good for checking UI/UX
 3. Routes won't update with real locations
@@ -154,24 +170,29 @@ Each route follows this structure for future extension:
 🚧 **Not in Step 1, but prepared for:**
 
 ### Route Segmentation
+
 - Break each route into street segments
 - Store segment-level data for analysis
 
 ### Safety Reviews
+
 - Community safety ratings per segment
 - Visual highlighting of unsafe patches
 - User-submitted incident reports
 
 ### Road Quality
+
 - Surface condition ratings
 - Traffic pattern history
 - Weather impact analysis
 
 ### Authentication
+
 - User accounts for review tracking
 - Reputation system for reviewers
 
 ### Backend Integration
+
 - Replace dummy routes with real Mapbox Directions API
 - Store reviews in database
 - User preference learning
@@ -179,16 +200,19 @@ Each route follows this structure for future extension:
 ## 💡 Development Notes
 
 ### Mapbox Setup
+
 - Currently using dummy token for MVP
 - Replace with real token in `src/utils/constants.js`
 - Geocoding API required for real address-to-coordinates conversion
 
 ### Dummy Routes
+
 - Routes are generated in `src/services/routeParser.js`
 - Based on default NYC coordinates
 - Replace function call with real API when needed
 
 ### Styling Strategy
+
 - Minimal CSS, functional layout
 - Flexbox for responsive design
 - Easy to customize colors and layouts
@@ -197,11 +221,14 @@ Each route follows this structure for future extension:
 ## 🎮 Testing the MVP
 
 ### Real Routes (with Mapbox token)
+
 **Example Input:**
+
 - From: `Times Square, NY`
 - To: `Central Park, NY`
 
 **Expected Output:**
+
 - 3 colored routes drawn on interactive map
 - Route cards showing different durations (~15-25 mins)
 - Clickable routes with hover effects
@@ -209,12 +236,15 @@ Each route follows this structure for future extension:
 - Red marker (B) at Central Park
 
 **Try these:**
+
 - `Manhattan Bridge, NY` → `Brooklyn Bridge, NY`
 - `Newark Airport, NJ` → `Times Square, NY`
 - Coordinates: `-74.006,40.7128` → `-73.935,40.7614` (NYC)
 
 ### Dummy Routes (without token)
+
 App automatically uses 3 pre-set NYC routes as fallback:
+
 - Different durations: 28, 32, 34 minutes
 - Good for testing UI without API calls
 - Markers stay at NYC default locations
@@ -257,22 +287,26 @@ Generated optimized files in `dist/` folder.
 ## � Troubleshooting
 
 ### Routes not showing on map?
+
 - ✅ **Check token**: Is your `.env` file valid?
 - ✅ **Check address**: Try with exact city names
 - ✅ **Check browser console**: Look for API errors
 - ✅ **Try coordinates**: Use `-74.006,40.7128` (longitude,latitude format)
 
 ### "Only descriptions visible"?
+
 - **Map not loading**: Ensure Mapbox token is in `.env`
 - **Routes not drawing**: Check Mapbox API response in browser DevTools
 - **Markers missing**: Verify geocoding returned valid coordinates
 
 ### Getting 401 Unauthorized?
+
 - Token is invalid or missing
 - Token doesn't have required scopes (directions:read, geocoding:search)
 - Recreate token with all scopes enabled
 
 ### Getting 429 Too Many Requests?
+
 - Exceeded free tier limit (600/month)
 - Upgrade to paid plan or reset next month
 
