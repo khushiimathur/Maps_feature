@@ -1,23 +1,33 @@
 /**
- * Parses raw route data from Mapbox API into structured format
- * @param {Array} routes - Array of route objects from Mapbox API
+ * Parses raw route data from OSRM API into structured format
+ * @param {Array} routes - Array of route objects from OSRM API
  * @param {string} source - Source location name
  * @param {string} destination - Destination location name
  * @returns {Array} Structured routes with required format
  */
 export const parseRoutes = (routes, source = 'Source', destination = 'Destination') => {
-  return routes.map((route, index) => ({
-    route_id: `route_${index + 1}_${Date.now()}`,
-    polyline: route.geometry.coordinates,
-    duration: Math.round(route.duration / 60), // Convert to minutes
-    distance: Math.round(route.distance / 1000 * 10) / 10, // Convert to km
-    name: index === 0 ? 'Fastest Route' : `Route ${index + 1}`,
-    description: getRouteDescription(index, route),
-    legs: route.legs,
-    waypoints: route.waypoints,
-    source,
-    destination
-  }));
+  console.log('Raw routes from API:', routes);
+  
+  return routes.map((route, index) => {
+    // Handle both OSRM format (geometry.coordinates) and fallback
+    const coordinates = route.geometry?.coordinates || route.polyline || [];
+    
+    const parsedRoute = {
+      route_id: `route_${index + 1}_${Date.now()}`,
+      polyline: coordinates,
+      duration: Math.round(route.duration / 60), // Convert to minutes
+      distance: Math.round(route.distance / 1000 * 10) / 10, // Convert to km
+      name: index === 0 ? 'Fastest Route' : `Route ${index + 1}`,
+      description: getRouteDescription(index, route),
+      legs: route.legs,
+      waypoints: route.waypoints,
+      source,
+      destination
+    };
+    
+    console.log(`Route ${index}:`, parsedRoute);
+    return parsedRoute;
+  });
 };
 
 /**

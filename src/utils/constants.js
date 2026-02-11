@@ -1,6 +1,4 @@
-// Mapbox API Configuration
-// IMPORTANT: Replace with your actual Mapbox token from https://account.mapbox.com/tokens/
-export const MAPBOX_TOKEN = process.env.VITE_MAPBOX_TOKEN || 'pk_test_YOUR_TOKEN_HERE';
+// Maplibre GL Configuration (No API key needed - uses free APIs)
 
 // Map defaults
 export const DEFAULT_CENTER = [-74.006, 40.7128]; // NYC
@@ -13,10 +11,29 @@ export const ROUTE_COLORS = [
   '#45B7D1'  // Blue
 ];
 
-// Mapbox API endpoints
-export const MAPBOX_API = {
-  DIRECTIONS: 'https://api.mapbox.com/directions/v5/mapbox/driving',
-  GEOCODING: 'https://api.mapbox.com/geocoding/v5/mapbox.places'
+// Free API endpoints
+export const MAPLIBRE_API = {
+  GEOCODING: 'https://nominatim.openstreetmap.org/search',
+  ROUTING: 'https://router.project-osrm.org/route/v1/driving'
+};
+
+// Maplibre style - using OpenStreetMap tiles
+export const MAPLIBRE_STYLE = {
+  version: 8,
+  sources: {
+    'osm': {
+      type: 'raster',
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      tileSize: 256
+    }
+  },
+  layers: [
+    {
+      id: 'osm',
+      type: 'raster',
+      source: 'osm'
+    }
+  ]
 };
 
 // API options
